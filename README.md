@@ -1,5 +1,7 @@
 # Appu(RAG) Chat
 
+[Install on Windows](#install-prerequisites-on-windows) · [Run locally](#run-locally-with-ollama-and-docker) · [Try the demo](#three-minute-demo)
+
 A Go chat application that answers questions using documents you add. It offers a terminal REPL and a streaming web UI, stores embeddings in PostgreSQL with pgvector, and works with OpenAI-compatible model endpoints.
 
 ## What it demonstrates
@@ -108,19 +110,50 @@ The text in the example file is fictional, so this demo checks whether the answe
 
 Run commands from the repository root so `.env`, `prompts/`, and the default `documents/` paths resolve correctly.
 
+## Install prerequisites on Windows
+
+1. Install [Git for Windows](https://git-scm.com/downloads/win) if you need to clone the repository.
+2. Install [Go](https://go.dev/doc/install) using the Windows installer. Use Go 1.27.1 or a compatible newer version, then open a new PowerShell window.
+3. Install [Docker Desktop](https://docs.docker.com/desktop/setup/install/windows-install/) and start it with the Linux containers backend. The included Compose service runs PostgreSQL with pgvector.
+4. Install [Ollama for Windows](https://ollama.com/download/windows) and open the app. It should be running before Appu(RAG) Chat starts.
+
+Check the tools in PowerShell:
+
+```powershell
+git --version
+go version
+docker compose version
+ollama --version
+```
+
+Download the embedding model and a chat model supported by your computer. Replace `MODEL_NAME` with the exact chat model name you choose from the [Ollama library](https://ollama.com/library):
+
+```powershell
+ollama pull nomic-embed-text
+ollama pull MODEL_NAME
+ollama list
+```
+
 ## Run locally with Ollama and Docker
 
-1. Start Ollama and make sure a chat model and `nomic-embed-text` are installed. Use `ollama list` to see the exact installed chat model name. The application expects Ollama's OpenAI-compatible endpoint at `http://localhost:11434/v1`.
-2. Start the database:
+1. Clone the source (skip this step if you are already in the repository):
+
+   ```powershell
+   git clone https://github.com/apoorvpan/AppuChatBox.git
+   Set-Location AppuChatBox
+   ```
+
+2. Check that Ollama is running with `ollama list`. Use the installed chat model name in your `.env` file. The application expects Ollama's OpenAI-compatible endpoint at `http://localhost:11434/v1`.
+3. Start the database:
 
    ```powershell
    docker compose up -d postgres
    docker compose ps
    ```
 
-   The Compose file names the container `appu-rag-chat-postgres`, maps PostgreSQL container port `5432` to **host port `15432`**, and creates database `rag` with user/password `rag`/`rag`. If an older project container already occupies that host port, run `docker compose down` before starting the renamed container. Do not add `-v` if you want to keep the database volume.
+   Wait until `docker compose ps` shows `healthy` for PostgreSQL. The Compose service maps container port `5432` to **host port `15432`**. You can find the database name, user and password in [docker-compose.yml](docker-compose.yml).
 
-3. Create a `.env` file in the repository root and fill in the settings for your chat model, embeddings model, database, and web address:
+4. Create a `.env` file in the repository root and fill in the settings for your chat model, embeddings model, database, and web address:
 
    ```dotenv
    OPENAI_BASE_URL=
@@ -137,17 +170,34 @@ Run commands from the repository root so `.env`, `prompts/`, and the default `do
    SYSTEM_PROMPT_FILE=
    ```
 
+   - **Chat** — Set `OPENAI_BASE_URL` to the endpoint in step 2 and `OPENAI_MODEL` to your installed chat model. Local Ollama accepts blank API keys.
+   - **Embeddings** — Leave `EMBEDDING_BASE_URL` blank to reuse Ollama. The defaults are `nomic-embed-text` and `768` dimensions.
+   - **Retrieval** — Set `DATABASE_URL` using the format `postgres://USER:PASSWORD@localhost:15432/DATABASE?sslmode=disable`. Replace the three uppercase placeholders with the Compose settings. Leaving this field blank disables retrieval and uploads.
+   - **Browser** — Use `127.0.0.1:8081` for `HTTP_ADDR` to listen only on this computer. Leave it blank for terminal chat only.
+
    Keep `.env` private. `prompts/system-custom.md` limits the assistant to mythology and folklore; omit `SYSTEM_PROMPT_FILE` to run without that prompt. `VISION_MODEL` is optional and must name a vision-capable model on the **chat** endpoint.
 
-4. Start the application:
+5. Download Go dependencies and start the application:
 
    ```powershell
+   go mod download
    go run ./cmd/rag
    ```
 
-5. Type in the terminal to use the REPL, or open [http://localhost:8081/chat](http://localhost:8081/chat) for the web UI. Keep the terminal process running while using the web UI. Type `Q` or press Ctrl+C to stop the application.
+6. Look for `vector store ready` to confirm the database connection. Type a question in the terminal or open [the web chat](http://127.0.0.1:8081/chat). Keep the terminal open while using the browser. Try the [three-minute demo](#three-minute-demo) to check retrieval.
+
+7. Type `Q` at the terminal prompt to stop the app. Run `docker compose stop postgres` to stop the database and keep its data. For the next session, start Docker Desktop and Ollama, then repeat steps 3 and 5.
 
 To index a text file, put it in `documents/` while the app is running, or upload it in the web UI. Successfully watched files move to `documents/processed/`. Uploaded images are stored in `documents/images/` and served under `/images/`.
+
+To build a local Windows executable instead of using `go run`:
+
+```powershell
+go build -o appu-rag-chat.exe ./cmd/rag
+.\appu-rag-chat.exe
+```
+
+Run the executable from the repository root so it finds `.env` and the prompt file.
 
 ## Other configurations
 
