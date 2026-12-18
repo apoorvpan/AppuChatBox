@@ -99,21 +99,21 @@ Run commands from the repository root so `.env`, `prompts/`, and the default `do
 
    The Compose file maps PostgreSQL container port `5432` to **host port `15432`** and creates database `rag` with user/password `rag`/`rag`.
 
-3. Create a `.env` file in the repository root. Replace `your-installed-chat-model` with the name shown by `ollama list`:
+3. Create a `.env` file in the repository root and fill in the settings for your chat model, embeddings model, database, and web address:
 
    ```dotenv
-   OPENAI_BASE_URL=http://localhost:11434/v1
-   OPENAI_API_KEY=ollama
-   OPENAI_MODEL=your-installed-chat-model
+   OPENAI_BASE_URL=
+   OPENAI_API_KEY=
+   OPENAI_MODEL=
 
-   EMBEDDING_BASE_URL=http://localhost:11434/v1
-   EMBEDDING_API_KEY=ollama
-   EMBEDDING_MODEL=nomic-embed-text
-   EMBEDDING_DIM=768
+   EMBEDDING_BASE_URL=
+   EMBEDDING_API_KEY=
+   EMBEDDING_MODEL=
+   EMBEDDING_DIM=
 
-   DATABASE_URL=postgres://rag:rag@localhost:15432/rag?sslmode=disable
-   HTTP_ADDR=:8081
-   SYSTEM_PROMPT_FILE=prompts/system-custom.md
+   DATABASE_URL=
+   HTTP_ADDR=
+   SYSTEM_PROMPT_FILE=
    ```
 
    Keep `.env` private. `prompts/system-custom.md` limits the assistant to mythology and folklore; omit `SYSTEM_PROMPT_FILE` to run without that prompt. `VISION_MODEL` is optional and must name a vision-capable model on the **chat** endpoint.
