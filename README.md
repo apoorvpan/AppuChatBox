@@ -1,6 +1,15 @@
 # Appu(RAG) Chat
 
-A Go retrieval-augmented chat application with a terminal chat loop, an optional web UI, document ingestion, and PostgreSQL/pgvector search. It uses OpenAI-compatible chat and embedding endpoints; the two models can use different servers.
+A Go chat application that answers questions using documents you add. It offers a terminal REPL and a streaming web UI, stores embeddings in PostgreSQL with pgvector, and works with OpenAI-compatible model endpoints.
+
+## What it demonstrates
+
+- **Grounded answers:** text documents are chunked, embedded, and retrieved for each question. The prompt asks the model to cite source filenames.
+- **Two interfaces:** a terminal REPL and a web chat that streams the answer as it arrives.
+- **Multiple input paths:** watch a directory for text files, upload text in the browser, or upload an image with a searchable description.
+- **Flexible model setup:** chat and embeddings can use the same endpoint or separate OpenAI-compatible endpoints. An optional vision model can draft image descriptions.
+
+This is a local project showcase. The web routes have no account or login layer, and startup logs database or web-server failures while the terminal chat can continue.
 
 ## Components
 
@@ -77,6 +86,18 @@ flowchart TD
 ```
 
 The web server starts only when `HTTP_ADDR` is set. The terminal REPL runs in the foreground and keeps the application alive. Image auto-captioning, when configured, supplies the description before image ingestion.
+
+## Three-minute demo
+
+After completing the setup below and starting the app:
+
+1. Open [http://localhost:8081/chat](http://localhost:8081/chat).
+2. Upload [`examples/river-griffin.md`](examples/river-griffin.md) with the paperclip button. The web uploader indexes it in pgvector.
+3. Ask: **“What does the river griffin guard, according to the demo archive?”**
+4. Watch the answer stream in. It should say **the western bridge** and cite `river-griffin.md` when retrieval is working.
+5. Ask a follow-up: **“When does it appear?”** The rewriter can turn that into a standalone search query using the conversation history.
+
+The text in the example file is fictional, so this demo checks whether the answer comes from the uploaded source. If the app reports `Vector store disabled`, fix the database or embeddings connection before testing retrieval. See [the presenter script](docs/DEMO.md) for a complete walkthrough and talking points.
 
 ## Requirements
 
