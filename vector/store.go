@@ -13,7 +13,7 @@
 //
 // You could implement Store with a flat in-memory slice for a few
 // thousand chunks — just compute cosine distance against every row.
-// That works and is sometimes the right answer for a course demo.
+// That works and is sometimes the right answer for a small demo.
 // The pgvector backend in this project uses an HNSW index instead, so
 // the same code scales to millions of chunks without changing.
 //

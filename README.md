@@ -1,4 +1,4 @@
-# RAG Course (Go)
+# Appu(RAG) Chat
 
 A Go retrieval-augmented chat application with a terminal chat loop, an optional web UI, document ingestion, and PostgreSQL/pgvector search. It uses OpenAI-compatible chat and embedding endpoints; the two models can use different servers.
 
@@ -97,7 +97,7 @@ Run commands from the repository root so `.env`, `prompts/`, and the default `do
    docker compose ps
    ```
 
-   The Compose file maps PostgreSQL container port `5432` to **host port `15432`** and creates database `rag` with user/password `rag`/`rag`.
+   The Compose file names the container `appu-rag-chat-postgres`, maps PostgreSQL container port `5432` to **host port `15432`**, and creates database `rag` with user/password `rag`/`rag`. If an older project container already occupies that host port, run `docker compose down` before starting the renamed container. Do not add `-v` if you want to keep the database volume.
 
 3. Create a `.env` file in the repository root and fill in the settings for your chat model, embeddings model, database, and web address:
 

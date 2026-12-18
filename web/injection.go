@@ -8,7 +8,7 @@ import (
 	"mime"
 	"mime/multipart"
 	"net/http"
-	"rag-course/ingest"
+	"github.com/apoorvpan/AppuChatBox/ingest"
 	"regexp"
 )
 

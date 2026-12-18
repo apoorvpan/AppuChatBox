@@ -3,8 +3,8 @@ package rag
 import (
 	"context"
 	"fmt"
-	"rag-course/llm"
-	"rag-course/vector"
+	"github.com/apoorvpan/AppuChatBox/llm"
+	"github.com/apoorvpan/AppuChatBox/vector"
 )
 
 const defaultTopK = 5

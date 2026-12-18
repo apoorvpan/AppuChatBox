@@ -22,7 +22,7 @@
 //  5. UPSERT — insert (or replace) the new chunks in the vector store
 //     with the embeddings attached.
 //
-// At query time (in a later lesson) the user's question will be
+// At query time the user's question is
 // embedded with the SAME model and the store returns the chunks whose
 // embeddings sit closest to it. Steps 3 and 5 here are what make that
 // lookup possible.
@@ -35,8 +35,8 @@ import (
 	"fmt"
 	"os"
 	"path/filepath"
-	"rag-course/llm"
-	"rag-course/vector"
+	"github.com/apoorvpan/AppuChatBox/llm"
+	"github.com/apoorvpan/AppuChatBox/vector"
 	"strconv"
 	"strings"
 	"time"
@@ -105,7 +105,7 @@ func processOne(ctx context.Context, path string, opts Options, embedder llm.Emb
 // Note: delete and upsert are NOT in a single transaction. There is a
 // brief window where the file has zero chunks in the store; a
 // retrieval that lands in that window will simply return fewer hits.
-// For a course-pace pipeline this is invisible.
+// For a small document collection this window is brief.
 func ProcessContent(ctx context.Context, source string, content []byte, opts Options, embedder llm.Embedder, store vector.Store) (int, error) {
 	if embedder == nil {
 		return 0, errors.New("embedder is required")

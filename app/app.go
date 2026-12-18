@@ -1,37 +1,24 @@
 package app
 
-// Package app wires the pieces of lesson 1 together: the LLM client
-// and the chat REPL. Keeping orchestration here means cmd/rag/main.go
-// stays a thin shim that's easy to read.
-//
-// The shape of the program in lesson 1, viewed from this file:
-//
-//	llm.Client      talks HTTP to the chat-completions endpoint
-//	chat.RunREPL    foreground: terminal chat loop
-//
-// Later lessons will grow this file: a vector store will be opened
-// here, a background ingest watcher will be spawned, an optional web
-// server will start alongside the REPL. The wiring point is always
-// the same — Run takes a Config, builds the components, and starts
-// the foreground loop.
+// Package app configures the chat clients, vector store, document watcher,
+// terminal REPL, and optional web server.
 import (
 	"context"
 	"log"
 	"os"
-	"rag-course/chat"
-	"rag-course/config"
-	"rag-course/ingest"
-	"rag-course/llm"
-	"rag-course/rag"
-	"rag-course/vector"
-	"rag-course/vector/pgvector"
-	"rag-course/web"
+	"github.com/apoorvpan/AppuChatBox/chat"
+	"github.com/apoorvpan/AppuChatBox/config"
+	"github.com/apoorvpan/AppuChatBox/ingest"
+	"github.com/apoorvpan/AppuChatBox/llm"
+	"github.com/apoorvpan/AppuChatBox/rag"
+	"github.com/apoorvpan/AppuChatBox/vector"
+	"github.com/apoorvpan/AppuChatBox/vector/pgvector"
+	"github.com/apoorvpan/AppuChatBox/web"
 	"sync"
 )
 
-// Run is the program's main loop. In lesson 1 there is only the
-// foreground REPL, so Run constructs the LLM client and hands it
-// straight to chat.RunREPL.
+// Run starts the configured services and keeps the terminal REPL in the
+// foreground until the user quits or the context is canceled.
 func Run(parent context.Context, cfg config.Config) error {
 	// A stderr-tagged logger so connection-related
 	// status lines ("vector store ready", "vector store disabled: ...")

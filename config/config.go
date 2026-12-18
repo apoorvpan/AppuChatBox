@@ -1,19 +1,5 @@
-// Package config loads runtime configuration from environment
-// variables. In lesson 1 there is exactly one thing to configure: how
-// to reach an OpenAI-compatible chat endpoint (base URL, API key, and
-// model name).
-//
-// Why env-driven and not flags or a YAML file? Three reasons:
-//
-//   - LLM apps usually run in containers or PaaS where env vars are
-//     the universal config knob.
-//   - Secrets (API keys) belong in env, not on the CLI.
-//   - It's the simplest thing that works, and "the simplest thing
-//     that works" is the rule for lesson 1.
-//
-// Later lessons will add embedding settings, a database URL, and a
-// system-prompt path. Each one slots in as another field and another
-// os.Getenv call — no architectural change required.
+// Package config loads chat, embedding, database, and web settings from
+// environment variables and an optional .env file.
 package config
 
 import (
@@ -23,10 +9,7 @@ import (
 	"github.com/joho/godotenv"
 )
 
-// Config holds settings for the LLM client. SystemPromptFile is here
-// from the start because writing one good system prompt is a real
-// part of the lesson; the rest of the project's settings will arrive
-// in later lessons.
+// Config holds the application's runtime settings.
 type Config struct {
 	// BaseURL points at any OpenAI-compatible chat-completions
 	// server: api.openai.com, a local Ollama at :11434/v1, LM
@@ -134,8 +117,8 @@ func Load() Config {
 	}
 
 	// Default the embedding dimension to 768 to
-	// match nomic-embed-text (the Ollama default this course is built
-	// around) and the existing documents.embedding vector(768) column.
+	// match nomic-embed-text and the existing documents.embedding
+	// vector(768) column.
 	// Switch to 1536 for OpenAI's text-embedding-3-small, or 3072 for
 	// text-embedding-3-large — but note the dimension is baked into
 	// the column type at first migration, so changing it later means

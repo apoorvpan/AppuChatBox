@@ -2,7 +2,7 @@ package ingest
 
 import (
 	"context"
-	"rag-course/vector"
+	"github.com/apoorvpan/AppuChatBox/vector"
 	"strconv"
 	"testing"
 )

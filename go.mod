@@ -1,4 +1,4 @@
-module rag-course
+module github.com/apoorvpan/AppuChatBox
 
 go 1.27.1
 

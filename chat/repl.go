@@ -3,9 +3,8 @@
 // and replays it on every model call, because the chat-completions
 // API is stateless — the server has no memory between requests.
 //
-// In lesson 1 the REPL is a plain read-eval-print loop. Later lessons
-// will add a streaming variant, and an optional retriever that injects
-// RAG context into each user turn.
+// Replies are streamed as they arrive, with retrieved context included
+// when a vector store is available.
 package chat
 
 import (
@@ -15,8 +14,8 @@ import (
 	"fmt"
 	"io/fs"
 	"os"
-	"rag-course/llm"
-	"rag-course/rag"
+	"github.com/apoorvpan/AppuChatBox/llm"
+	"github.com/apoorvpan/AppuChatBox/rag"
 	"strings"
 	"sync"
 	"time"

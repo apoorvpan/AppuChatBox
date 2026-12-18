@@ -2,7 +2,7 @@ package rag
 
 import (
 	"fmt"
-	"rag-course/vector"
+	"github.com/apoorvpan/AppuChatBox/vector"
 	"strings"
 )
 

@@ -5,8 +5,8 @@ import (
 	"fmt"
 	"os"
 	"os/signal"
-	"rag-course/app"
-	"rag-course/config"
+	"github.com/apoorvpan/AppuChatBox/app"
+	"github.com/apoorvpan/AppuChatBox/config"
 	"syscall"
 )
 

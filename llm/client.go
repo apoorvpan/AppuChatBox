@@ -21,7 +21,7 @@ package llm
 
 import (
 	"context"
-	"rag-course/config"
+	"github.com/apoorvpan/AppuChatBox/config"
 	"strings"
 
 	"github.com/openai/openai-go/v3"

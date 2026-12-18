@@ -48,7 +48,7 @@
 // baked into the column type at first migration; changing it later
 // requires dropping and recreating the table. HNSW is used because it
 // gives the best recall for the small-to-medium corpora typical in
-// this course; switch to IVFFlat if you start ingesting millions of
+// this application; switch to IVFFlat if you start ingesting millions of
 // chunks.
 //
 // CREATE EXTENSION typically requires superuser; on managed Postgres
@@ -61,7 +61,7 @@ import (
 	"encoding/json"
 	"errors"
 	"fmt"
-	"rag-course/vector"
+	"github.com/apoorvpan/AppuChatBox/vector"
 
 	"github.com/jackc/pgx/v5"
 	"github.com/jackc/pgx/v5/pgxpool"
