@@ -38,6 +38,46 @@ The directory watcher ingests `.txt`, `.md`, and `.markdown` files from `INGEST_
 
 At query time, the retriever rewrites a follow-up question when needed, embeds the resulting query, asks pgvector for the five closest chunks, and adds them to the chat prompt. Without a working vector store, chat still runs without retrieval or uploads.
 
+## Application flow
+
+```mermaid
+flowchart TD
+    Start([Run go run ./cmd/rag]) --> Load[Load .env and environment settings]
+    Load --> Clients[Create chat and embedding clients]
+    Clients --> DB{Vector store available?}
+    DB -->|Yes| Ready[Start document watcher and retriever]
+    DB -->|No| ChatOnly[Continue with chat only]
+    Ready --> Action{Next action}
+    ChatOnly --> Action
+
+    Action -->|File detected or upload requested| IngestReady{Vector store available?}
+    IngestReady -->|No| Unavailable[Ingestion unavailable]
+    Unavailable --> Action
+    IngestReady -->|Yes| FileType{Input type?}
+    FileType -->|Text| Text[Read supported text file]
+    FileType -->|Image| Image[Get description and save image]
+    Text --> Chunk[Split text into chunks]
+    Image --> Chunk
+    Chunk --> Embed[Create embeddings]
+    Embed --> Upsert[Replace source chunks in pgvector]
+    Upsert --> ArchiveNeeded{Text file with archive configured?}
+    ArchiveNeeded -->|Yes| Archive[Move or copy text to processed directory]
+    ArchiveNeeded -->|No| Action
+    Archive --> Action
+
+    Action -->|Terminal or web chat| Retrieve{Retriever available?}
+    Retrieve -->|Yes| Rewrite[Rewrite follow-up query if needed]
+    Rewrite --> QueryEmbed[Embed query]
+    QueryEmbed --> Search[Fetch five nearest chunks]
+    Search --> Prompt[Build chat prompt with available excerpts]
+    Retrieve -->|No| Prompt
+    Prompt --> Model[Stream response from chat model]
+    Model --> Reply[Display answer and retain chat history]
+    Reply --> Action
+```
+
+The web server starts only when `HTTP_ADDR` is set. The terminal REPL runs in the foreground and keeps the application alive. Image auto-captioning, when configured, supplies the description before image ingestion.
+
 ## Requirements
 
 - Go **1.27.1** or a compatible newer version, as specified by `go.mod`.
