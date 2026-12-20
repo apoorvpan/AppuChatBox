@@ -3,8 +3,8 @@ package rag
 import (
 	"context"
 	"fmt"
-	"github.com/apoorvpan/AppuChatBox/llm"
-	"github.com/apoorvpan/AppuChatBox/vector"
+	"github.com/apoorvpan/appulens-ai/llm"
+	"github.com/apoorvpan/appulens-ai/vector"
 )
 
 const defaultTopK = 5

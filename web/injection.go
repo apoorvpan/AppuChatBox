@@ -8,7 +8,7 @@ import (
 	"mime"
 	"mime/multipart"
 	"net/http"
-	"github.com/apoorvpan/AppuChatBox/ingest"
+	"github.com/apoorvpan/appulens-ai/ingest"
 	"regexp"
 )
 

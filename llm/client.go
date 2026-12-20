@@ -21,7 +21,7 @@ package llm
 
 import (
 	"context"
-	"github.com/apoorvpan/AppuChatBox/config"
+	"github.com/apoorvpan/appulens-ai/config"
 	"strings"
 
 	"github.com/openai/openai-go/v3"

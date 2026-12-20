@@ -1,4 +1,4 @@
-module github.com/apoorvpan/AppuChatBox
+module github.com/apoorvpan/appulens-ai
 
 go 1.27.1
 

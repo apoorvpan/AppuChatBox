@@ -61,7 +61,7 @@ import (
 	"encoding/json"
 	"errors"
 	"fmt"
-	"github.com/apoorvpan/AppuChatBox/vector"
+	"github.com/apoorvpan/appulens-ai/vector"
 
 	"github.com/jackc/pgx/v5"
 	"github.com/jackc/pgx/v5/pgxpool"

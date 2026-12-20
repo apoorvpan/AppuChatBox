@@ -139,8 +139,8 @@ ollama list
 1. Clone the source (skip this step if you are already in the repository):
 
    ```powershell
-   git clone https://github.com/apoorvpan/AppuChatBox.git
-   Set-Location AppuChatBox
+   git clone https://github.com/apoorvpan/appulens-ai.git
+   Set-Location appulens-ai
    ```
 
 2. Check that Ollama is running with `ollama list`. Use the installed chat model name in your `.env` file. The application expects Ollama's OpenAI-compatible endpoint at `http://localhost:11434/v1`.

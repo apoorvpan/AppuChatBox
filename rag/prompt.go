@@ -2,7 +2,7 @@ package rag
 
 import (
 	"fmt"
-	"github.com/apoorvpan/AppuChatBox/vector"
+	"github.com/apoorvpan/appulens-ai/vector"
 	"strings"
 )
 

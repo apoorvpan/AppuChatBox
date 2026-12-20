@@ -2,7 +2,7 @@ package ingest
 
 import (
 	"context"
-	"github.com/apoorvpan/AppuChatBox/vector"
+	"github.com/apoorvpan/appulens-ai/vector"
 	"strconv"
 	"testing"
 )

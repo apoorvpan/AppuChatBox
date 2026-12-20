@@ -5,8 +5,8 @@ import (
 	"fmt"
 	"os"
 	"os/signal"
-	"github.com/apoorvpan/AppuChatBox/app"
-	"github.com/apoorvpan/AppuChatBox/config"
+	"github.com/apoorvpan/appulens-ai/app"
+	"github.com/apoorvpan/appulens-ai/config"
 	"syscall"
 )
 
