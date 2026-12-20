@@ -1,4 +1,4 @@
-# Appu(RAG) Chat
+# AppuLens AI
 
 [Install on Windows](#install-prerequisites-on-windows) · [Run locally](#run-locally-with-ollama-and-docker) · [Try the demo](#three-minute-demo)
 
@@ -115,7 +115,7 @@ Run commands from the repository root so `.env`, `prompts/`, and the default `do
 1. Install [Git for Windows](https://git-scm.com/downloads/win) if you need to clone the repository.
 2. Install [Go](https://go.dev/doc/install) using the Windows installer. Use Go 1.27.1 or a compatible newer version, then open a new PowerShell window.
 3. Install [Docker Desktop](https://docs.docker.com/desktop/setup/install/windows-install/) and start it with the Linux containers backend. The included Compose service runs PostgreSQL with pgvector.
-4. Install [Ollama for Windows](https://ollama.com/download/windows) and open the app. It should be running before Appu(RAG) Chat starts.
+4. Install [Ollama for Windows](https://ollama.com/download/windows) and open the app. It should be running before AppuLens AI starts.
 
 Check the tools in PowerShell:
 
@@ -193,8 +193,8 @@ To index a text file, put it in `documents/` while the app is running, or upload
 To build a local Windows executable instead of using `go run`:
 
 ```powershell
-go build -o appu-rag-chat.exe ./cmd/rag
-.\appu-rag-chat.exe
+go build -o appulens-ai.exe ./cmd/rag
+.\appulens-ai.exe
 ```
 
 Run the executable from the repository root so it finds `.env` and the prompt file.

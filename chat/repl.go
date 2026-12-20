@@ -49,7 +49,7 @@ func RunREPL(ctx context.Context, client *llm.Client, retriever *rag.Retriever, 
 		return err
 	}
 
-	fmt.Println("Chat session started. Type Q to quit.")
+	fmt.Println("AppuLens AI is ready. Type Q to quit.")
 
 	for {
 		fmt.Print("\n> ")

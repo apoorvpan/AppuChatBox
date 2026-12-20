@@ -1,10 +1,10 @@
-# Appu(RAG) Chat demo script
+# AppuLens AI demo script
 
 This is a five-minute walkthrough for a technical audience. Use the [setup steps](../README.md#run-locally-with-ollama-and-docker) before presenting. The sample archive entry is fictional; the goal is to show that the answer follows the uploaded document.
 
 ## Slide cues
 
-1. **Appu(RAG) Chat:** introduce the document-grounded chat goal.
+1. **AppuLens AI:** introduce the document-grounded chat goal.
 2. **How a document becomes an answer:** explain add, index, retrieve, and respond.
 3. **System architecture:** point out the Go process, model endpoints, and pgvector.
 4. **Live demo:** upload the sample document and ask the two questions below.

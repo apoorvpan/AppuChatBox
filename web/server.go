@@ -63,7 +63,7 @@ func New(client, embedder *llm.Client, retriever *rag.Retriever, opts Options) (
 	}
 	title := opts.Title
 	if title == "" {
-		title = "Appu(RAG) Chat"
+		title = "AppuLens AI"
 	}
 	return &Server{
 		client:       client,
